@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>学科专业画像平台 · 交互说明与场景故事线</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+<style>
+:root {
+  --primary:#003580; --primary-light:#0050b3; --primary-dark:#001f4d;
+  --accent:#1890ff; --accent2:#00c5a3;
+  --warn:#fa8c16; --danger:#f5222d; --success:#52c41a; --purple:#722ed1;
+  --bg-page:#f0f2f5; --bg-card:#fff;
+  --text-main:#1a2c47; --text-sub:#5a6a80; --text-light:#8c9db5;
+  --border:#e4eaf2; --shadow:0 2px 12px rgba(0,53,128,0.08);
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:'Noto Sans SC','Microsoft YaHei',sans-serif; background:var(--bg-page); color:var(--text-main); font-size:14px; line-height:1.7; }
+a { text-decoration:none; color:inherit; }
+
+/* ── HERO ── */
+.hero {
+  background:linear-gradient(135deg, #001f4d 0%, #003580 55%, #0050b3 100%);
+  padding:52px 0 44px; position:relative; overflow:hidden;
+}
+.hero::before {
+  content:''; position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse at 80% 40%, rgba(24,144,255,.2) 0%, transparent 55%),
+    radial-gradient(ellipse at 12% 75%, rgba(0,197,163,.15) 0%, transparent 45%);
+}
+.hero-inner { position:relative; z-index:1; max-width:1060px; margin:0 auto; padding:0 40px; }
+.hero-eyebrow {
+  display:inline-flex; align-items:center; gap:7px;
+  background:rgba(24,144,255,.18); border:1px solid rgba(24,144,255,.4);
+  border-radius:20px; padding:4px 14px; font-size:12px; color:#69c0ff; margin-bottom:18px;
+}
+.hero h1 { font-size:32px; font-weight:700; color:#fff; margin-bottom:8px; }
+.hero h1 em { font-style:normal; color:#69c0ff; }
+.hero-sub { font-size:14px; color:rgba(255,255,255,.6); max-width:620px; margin-bottom:28px; line-height:1.8; }
+.hero-pills { display:flex; gap:10px; flex-wrap:wrap; }
+.pill {
+  display:inline-flex; align-items:center; gap:6px;
+  background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2);
+  border-radius:20px; padding:5px 14px; font-size:12px; color:rgba(255,255,255,.8);
+}
+.pill i { color:#69c0ff; font-size:11px; }
+
+/* ── PAGE NAV ── */
+.page-nav {
+  background:#fff; border-bottom:1px solid var(--border);
+  position:sticky; top:0; z-index:100;
+  box-shadow:0 2px 8px rgba(0,53,128,.06);
+}
+.page-nav-inner {
+  max-width:1060px; margin:0 auto; padding:0 40px;
+  display:flex; align-items:center; gap:4px; overflow-x:auto;
+}
+.page-nav-item {
+  padding:13px 16px; font-size:13px; color:var(--text-sub);
+  border-bottom:3px solid transparent; cursor:pointer;
+  transition:all .18s; white-space:nowrap;
+}
+.page-nav-item:hover { color:var(--accent); }
+.page-nav-item.active { color:var(--accent); border-bottom-color:var(--accent); font-weight:600; }
+.page-nav-item i { margin-right:5px; }
+
+/* ── MAIN ── */
+.page-body { max-width:1060px; margin:0 auto; padding:36px 40px 80px; }
+
+.tab-section { display:none; }
+.tab-section.active { display:block; }
+
+/* ── SECTION HEADING ── */
+.sec-hd { margin-bottom:20px; }
+.sec-tag {
+  display:inline-block; font-size:11px; font-weight:600; letter-spacing:.08em;
+  color:var(--accent); background:rgba(24,144,255,.08); border:1px solid rgba(24,144,255,.2);
+  border-radius:3px; padding:2px 8px; margin-bottom:8px;
+}
+.sec-title { font-size:20px; font-weight:700; color:var(--text-main); margin-bottom:6px; display:flex; align-items:center; gap:10px; }
+.sec-title::before { content:''; display:block; width:4px; height:20px; background:linear-gradient(180deg,var(--accent),var(--accent2)); border-radius:2px; }
+.sec-desc { font-size:13px; color:var(--text-sub); line-height:1.7; }
+
+/* ── OVERVIEW GRID ── */
+.overview-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:16px; margin-bottom:40px; }
+.ov-card {
+  background:#fff; border:1px solid var(--border); border-radius:10px;
+  padding:18px 20px; box-shadow:var(--shadow); cursor:pointer;
+  transition:all .22s; border-left:4px solid var(--card-color, var(--accent));
+}
+.ov-card:hover { transform:translateY(-2px); box-shadow:0 6px 24px rgba(0,53,128,.13); }
+.ov-card-hd { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+.ov-icon {
+  width:36px; height:36px; border-radius:8px; flex-shrink:0;
+  background:var(--card-color-bg, rgba(24,144,255,.1));
+  color:var(--card-color, var(--accent));
+  display:flex; align-items:center; justify-content:center; font-size:16px;
+}
+.ov-num { font-size:11px; color:var(--text-light); font-family:monospace; }
+.ov-name { font-size:14px; font-weight:700; color:var(--text-main); }
+.ov-who { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px; }
+.who-tag {
+  font-size:11px; padding:2px 8px; border-radius:3px;
+  background:#f5f7fa; border:1px solid var(--border); color:var(--text-sub);
+}
+.ov-desc { font-size:12px; color:var(--text-sub); line-height:1.7; }
+.ov-problem { font-size:12px; color:var(--text-light); margin-top:6px; padding-top:6px; border-top:1px solid var(--border); }
+.ov-problem strong { color:var(--danger); }
+
+/* ── STORY LINE ── */
+.story-line { position:relative; padding-left:40px; }
+.story-line::before { content:''; position:absolute; left:16px; top:12px; bottom:12px; width:2px; background:linear-gradient(180deg, var(--accent), var(--accent2)); border-radius:2px; }
+
+.story-node { position:relative; margin-bottom:28px; }
+.story-dot {
+  position:absolute; left:-32px; top:16px;
+  width:16px; height:16px; border-radius:50%;
+  background:var(--node-color, var(--accent));
+  border:3px solid #fff; box-shadow:0 0 0 2px var(--node-color, var(--accent));
+  z-index:1;
+}
+.story-card {
+  background:#fff; border:1px solid var(--border); border-radius:10px;
+  box-shadow:var(--shadow); overflow:hidden;
+  border-left:4px solid var(--node-color, var(--accent));
+}
+.story-card-hd {
+  padding:14px 18px 12px; border-bottom:1px solid var(--border);
+  display:flex; align-items:center; justify-content:space-between;
+  background:rgba(var(--node-color-raw, 24,144,255), .03);
+}
+.story-num {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:22px; height:22px; border-radius:50%; font-size:11px; font-weight:700;
+  background:var(--node-color, var(--accent)); color:#fff; flex-shrink:0; margin-right:8px;
+}
+.story-title { font-size:15px; font-weight:700; color:var(--text-main); display:flex; align-items:center; }
+.story-phase {
+  font-size:11px; padding:3px 10px; border-radius:10px;
+  background:var(--node-color-bg, rgba(24,144,255,.08));
+  color:var(--node-color, var(--accent)); border:1px solid var(--node-color-border, rgba(24,144,255,.2));
+}
+.story-body { padding:16px 18px; display:flex; flex-direction:column; gap:12px; }
+
+.story-who { display:flex; align-items:flex-start; gap:10px; }
+.story-who-lbl { width:70px; font-size:12px; color:var(--text-light); flex-shrink:0; font-weight:500; }
+.story-who-val { font-size:13px; color:var(--text-main); display:flex; flex-wrap:wrap; gap:5px; }
+.user-badge {
+  display:inline-flex; align-items:center; gap:4px;
+  font-size:12px; padding:2px 9px; border-radius:4px;
+  background:rgba(24,144,255,.08); border:1px solid rgba(24,144,255,.2); color:var(--accent);
+}
+
+.trigger-box {
+  background:#fffbe6; border:1px solid #ffe58f; border-radius:6px;
+  padding:10px 14px; font-size:12px; color:#7c6200;
+}
+.trigger-box i { color:#fa8c16; margin-right:6px; }
+
+.steps-list { list-style:none; display:flex; flex-direction:column; gap:6px; }
+.steps-list li {
+  display:flex; align-items:flex-start; gap:8px; font-size:13px; color:var(--text-main);
+  padding:6px 10px; background:#f8faff; border-radius:5px; border:1px solid var(--border);
+}
+.step-idx {
+  width:18px; height:18px; border-radius:4px; flex-shrink:0;
+  background:var(--accent); color:#fff; font-size:10px; font-weight:700;
+  display:flex; align-items:center; justify-content:center; margin-top:1px;
+}
+
+.interact-chips { display:flex; flex-wrap:wrap; gap:6px; }
+.ic {
+  display:inline-flex; align-items:center; gap:5px;
+  font-size:12px; padding:4px 10px; border-radius:5px;
+  border:1px solid var(--border); color:var(--text-sub); background:#f5f7fa;
+}
+.ic i { font-size:11px; color:var(--accent); }
+
+.outcome-box {
+  background:rgba(82,196,26,.05); border:1px solid rgba(82,196,26,.2);
+  border-radius:6px; padding:10px 14px; font-size:12px; color:#2b6e1a;
+}
+.outcome-box i { color:var(--success); margin-right:6px; }
+
+.link-to {
+  display:flex; gap:8px; flex-wrap:wrap;
+}
+.link-btn {
+  display:inline-flex; align-items:center; gap:5px;
+  font-size:12px; padding:4px 11px; border-radius:5px;
+  background:rgba(24,144,255,.08); border:1px solid rgba(24,144,255,.2);
+  color:var(--accent); cursor:pointer; transition:all .15s;
+}
+.link-btn:hover { background:var(--accent); color:#fff; }
+
+/* ── INTERACTION MAP ── */
+.int-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:16px; }
+.int-card {
+  background:#fff; border:1px solid var(--border); border-radius:10px;
+  padding:16px 18px; box-shadow:var(--shadow);
+}
+.int-card-title { font-size:14px; font-weight:700; color:var(--text-main); margin-bottom:12px; display:flex; align-items:center; gap:8px; }
+.int-card-title i { color:var(--accent); }
+.int-list { list-style:none; display:flex; flex-direction:column; gap:6px; }
+.int-list li { display:flex; align-items:flex-start; gap:7px; font-size:12px; color:var(--text-sub); }
+.int-list li i { color:var(--accent2); font-size:11px; margin-top:3px; flex-shrink:0; }
+.int-list li strong { color:var(--text-main); }
+
+/* ── DATA TABLE ── */
+.data-table {
+  width:100%; border-collapse:collapse; background:#fff;
+  border-radius:10px; overflow:hidden; box-shadow:var(--shadow); font-size:13px;
+}
+.data-table th {
+  background:var(--primary-dark); color:rgba(255,255,255,.85);
+  padding:12px 14px; text-align:left; font-weight:500; font-size:12px;
+}
+.data-table td { padding:10px 14px; border-bottom:1px solid var(--border); vertical-align:top; }
+.data-table tr:last-child td { border-bottom:none; }
+.data-table tr:hover td { background:#f8faff; }
+
+/* ── USER ROLE MATRIX ── */
+.role-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:14px; }
+.role-card {
+  background:#fff; border:1px solid var(--border); border-radius:10px;
+  padding:16px 18px; box-shadow:var(--shadow);
+  border-top:3px solid var(--role-color, var(--accent));
+}
+.role-avatar {
+  width:40px; height:40px; border-radius:50%; margin-bottom:10px;
+  background:var(--role-color-bg, rgba(24,144,255,.1));
+  color:var(--role-color, var(--accent));
+  display:flex; align-items:center; justify-content:center; font-size:18px;
+}
+.role-name { font-size:14px; font-weight:700; color:var(--text-main); margin-bottom:4px; }
+.role-desc { font-size:12px; color:var(--text-sub); margin-bottom:10px; }
+.role-pages { display:flex; flex-wrap:wrap; gap:4px; }
+.role-page-tag {
+  font-size:11px; padding:2px 7px; border-radius:3px;
+  background:#f5f7fa; border:1px solid var(--border); color:var(--text-sub);
+}
+
+/* ── FOOTER ── */
+.page-footer {
+  background:var(--primary-dark); color:rgba(255,255,255,.4);
+  text-align:center; padding:20px 40px; font-size:12px;
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .hero-inner, .page-nav-inner, .page-body { padding-left:20px; padding-right:20px; }
+  .hero h1 { font-size:22px; }
+  .overview-grid, .int-grid, .role-grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow"><i class="fas fa-book-open"></i> 交互说明文档 v1.0</div>
+    <h1>学科专业画像平台<br><em>场景驱动 · 交互说明与故事线分析</em></h1>
+    <div class="hero-sub">
+      本文档系统梳理「学科专业画像平台」全部 10 个功能模块的应用场景、服务对象、核心问题与交互操作，以使用者的真实决策故事为主线，呈现平台从数据采集到智能决策的完整闭环。
+    </div>
+    <div class="hero-pills">
+      <div class="pill"><i class="fas fa-users"></i> 6类角色 · 分层服务</div>
+      <div class="pill"><i class="fas fa-map-signs"></i> 7条核心故事线</div>
+      <div class="pill"><i class="fas fa-mouse-pointer"></i> 30+ 交互操作</div>
+      <div class="pill"><i class="fas fa-link"></i> 跨模块数据贯通</div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE NAV -->
+<div class="page-nav">
+  <div class="page-nav-inner">
+    <div class="page-nav-item active" onclick="switchTab('overview',this)"><i class="fas fa-th-large"></i>功能模块总览</div>
+    <div class="page-nav-item" onclick="switchTab('users',this)"><i class="fas fa-user-circle"></i>用户角色地图</div>
+    <div class="page-nav-item" onclick="switchTab('story',this)"><i class="fas fa-book"></i>场景故事线</div>
+    <div class="page-nav-item" onclick="switchTab('interact',this)"><i class="fas fa-mouse-pointer"></i>交互操作清单</div>
+    <div class="page-nav-item" onclick="switchTab('data',this)"><i class="fas fa-database"></i>数据来源映射</div>
+  </div>
+</div>
+
+<div class="page-body">
+
+  <!-- ═══════════════════════════════════════════
+       TAB 1: 功能模块总览
+       ═══════════════════════════════════════════ -->
+  <div id="tab-overview" class="tab-section active">
+
+    <div class="sec-hd">
+      <div class="sec-tag">MODULE OVERVIEW</div>
+      <div class="sec-title">10 个功能模块 · 定位与核心价值</div>
+      <div class="sec-desc">平台以「三类画像 + 四类专题 + 数据治理」为架构，服务院校全域数据决策需求。</div>
+    </div>
+
+    <div class="overview-grid">
+
+      <div class="ov-card" style="--card-color:#001f4d;--card-color-bg:rgba(0,31,77,.08)">
+        <div class="ov-card-hd">
+          <div class="ov-icon"><i class="fas fa-home"></i></div>
+          <div><div class="ov-num">index.html</div><div class="ov-name">平台门户首页</div></div>
+        </div>
+        <div class="ov-who">
+          <span class="who-tag">校领导</span><span class="who-tag">所有用户</span>
+        </div>
+        <div class="ov-desc">平台统一入口，汇聚全部模块导航入口、平台能力架构图与核心KPI总览。提供快捷链接和系统运行状态感知。</div>
+        <div class="ov-problem"><strong>解决问题：</strong>用户进入平台后「该去哪」的方向感，以及对全平台能力的整体认知。</div>
+      </div>
+
+      <div class="ov-card" style="--card-color:#1890ff;--card-color-bg:rgba(24,144,255,.08)">
+        <div class="ov-card-hd">
+          <div class="ov-icon"><i class="fas fa-tachometer-alt"></i></div>
+          <div><div class="ov-num">leader_dashboard.html</div><div class="ov-name">校领导驾驶舱</div></div>
+        </div>
+        <div class="ov-who">
+          <span class="who-tag">校领导</span><span class="who-tag">校办</span>
+        </div>
+        <div class="ov-desc">最高层级总览视图，6项核心KPI一屏呈现，招培就漏斗、学科建设雷达、五年趋势折线、风险预警表全面覆盖。</div>
+        <div class="ov-problem"><strong>解决问题：</strong>领导层在「有限时间」内快速掌握学校核心运营状况，发现异常并追溯根因。</div>
+      </div>
+
+      <div class="ov-card" style="--card-color:#0050b3;--card-color-bg:rgba(0,80,179,.08)">
+        <div class="ov-card-hd">
+          <div class="ov-icon"><i class="fas fa-school"></i></div>
+          <div><div class="ov-num">school_profile.html</div><div class="ov-name">学校画像总览</div></div>
+        </div>
+        <div class="ov-who">
+          <span class="who-tag">校领导</span><span class="who-tag">职能部门</span><span class="who-tag">评估工作组</span>
+        </div>
+        <div class="ov-desc">院校全景画像，涵盖基本属性、荣誉标签、师生结构环形图、基础设施数据、资源财务五年趋势、组织架构、学科综合雷达。</div>
+        <div class="ov-problem"><strong>解决问题：</strong>「说清楚一所学校」的完整画像，支撑自评报告、对标分析和年度汇报。</div>
+      </div>
+
+      <div class="ov-card" style="--card-color:#36cfc9;--card-color-bg:rgba(54,207,201,.08)">
+        <div class="ov-card-hd">
+          <div class="ov-icon"><i class="fas fa-book-open"></i></div>
+          <div><div class="ov-num">major_profile.html</div><div class="ov-name">专业画像</div></div>
+        </div>
+        <div class="ov-who">
+          <span class="who-tag">教务处</span><span class="who-tag">专业负责人</span><span class="who-tag">评估工作组</span>
+        </div>
+        <div class="ov-desc">单专业深度剖析：专业基本信息、培养方案课程结构、教学资源配置、学生发展成效雷达、毕业去向分布、专业建设标签。</div>
+        <div class="ov-problem"><strong>解决问题：</strong>专业认证自评、专业设置调整、教学改革依据提供，以及单专业的健康度诊断。</div>
+      </div>
+
+      <div class="ov-card" style="--card-color:#722ed1;--card-color-bg:rgba(114,46,209,.08)">
+        <div class="ov-card-hd">
+          <div class="ov-icon"><i class="fas fa-flask"></i></div>
+          <div><div class="ov-num">discipline_profile.html</div><div class="ov-name">学科画像</div></div>
+        </div>
+        <div class="ov-who">
+          <span class="who-tag">学科带头人</span><span class="who-tag">学科办</span><span class="who-tag">科研处</span>
+        </div>
+        <div class="ov-desc">单学科深度画像：学科授权情况、队伍高层次人才体系、科研产出时间轴（论文/项目/奖励三维切换）、支撑平台、国际合作与社会服务。</div>
+        <div class="ov-problem"><strong>解决问题：</strong>学科评估材料准备、ESI培育策略分析、双一流建设进度追踪。</div>
+      </div>
+
+      <div class="ov-card" style="--card-color:#52c41a;--card-color-bg:rgba(82,196,26,.08)">
+        <div class="ov-card-hd">
+          <div class="ov-icon"><i class="fas fa-project-diagram"></i></div>
+          <div><div class="ov-num">admission_training_employment.html</div><div class="ov-name">招培就联动专题</div></div>
+        </div>
+        <div class="ov-who">
+          <span class="who-tag">就业处</span><span class="who-tag">招生办</span><span class="who-tag">教务处</span>
+        </div>
+        <div class="ov-desc">招生→培养→就业全链路漏斗分析，生源省份分布、录取质量折线、毕业去向结构、就业行业地区、薄弱专业识别诊断表。</div>
+        <div class="ov-problem"><strong>解决问题：</strong>打通招生、培养、就业三段数据壁垒，实现全链路因果溯源，识别薄弱专业并触发改进。</div>
+      </div>
+
+      <div class="ov-card" style="--card-color:#fa8c16;--card-color-bg:rgba(250,140,22,.08)">
+        <div class="ov-card-hd">
+          <div class="ov-icon"><i class="fas fa-award"></i></div>
+          <div><div class="ov-num">major_construction.html</div><div class="ov-name">专业建设专题</div></div>
+        </div>
+        <div class="ov-who">
+          <span class="who-tag">教务处</span><span class="who-tag">专业建设委员会</span>
+        </div>
+        <div class="ov-desc">一流专业建设进度看板、专业认证评估情况、新增撤销动态监控、对标同类院校横向比较分析。</div>
+        <div class="ov-problem"><strong>解决问题：</strong>专业建设「建了多少、建得怎样、还缺什么」的全局掌握，支撑建设经费分配决策。</div>
+      </div>
+
+      <div class="ov-card" style="--card-color:#722ed1;--card-color-bg:rgba(114,46,209,.08)">
+        <div class="ov-card-hd">
+          <div class="ov-icon"><i class="fas fa-atom"></i></div>
+          <div><div class="ov-num">discipline_construction.html</div><div class="ov-name">学科建设专题</div></div>
+        </div>
+        <div class="ov-who">
+          <span class="who-tag">学科办</span><span class="who-tag">研究生院</span><span class="who-tag">科研处</span>
+        </div>
+        <div class="ov-desc">双一流建设进展看板、授权点布局矩阵（博士/硕士）、学科评估历史成绩对比、高层次人才与成果综合统计。</div>
+        <div class="ov-problem"><strong>解决问题：</strong>学科建设「进展、水平、差距」三问，支撑学科布局调整和资源集中投入决策。</div>
+      </div>
+
+      <div class="ov-card" style="--card-color:#eb2f96;--card-color-bg:rgba(235,47,150,.08)">
+        <div class="ov-card-hd">
+          <div class="ov-icon"><i class="fas fa-chart-pie"></i></div>
+          <div><div class="ov-num">resource_quality.html</div><div class="ov-name">资源配置与质量保障</div></div>
+        </div>
+        <div class="ov-who">
+          <span class="who-tag">财务处</span><span class="who-tag">资产处</span><span class="who-tag">质量办</span>
+        </div>
+        <div class="ov-desc">教学经费投入结构分析、设备资产配置趋势、满意度调查结果、质量指标5年趋势、生均成本与效益对比。</div>
+        <div class="ov-problem"><strong>解决问题：</strong>「钱花在哪、效果怎样」的投入产出分析，支撑年度预算编制和质量提升行动方案。</div>
+      </div>
+
+      <div class="ov-card" style="--card-color:#f5222d;--card-color-bg:rgba(245,34,45,.06)">
+        <div class="ov-card-hd">
+          <div class="ov-icon"><i class="fas fa-database"></i></div>
+          <div><div class="ov-num">data_governance_workbench.html</div><div class="ov-name">数据填报工作台</div></div>
+        </div>
+        <div class="ov-who">
+          <span class="who-tag">数据管理员</span><span class="who-tag">各部门填报员</span>
+        </div>
+        <div class="ov-desc">填报任务分配与进度跟踪、部门完成率进度条、数据质量实时校验（空值/重复/逻辑/一致性四类）、错误明细弹窗、报送文件生成与下载。</div>
+        <div class="ov-problem"><strong>解决问题：</strong>多部门协同填报的「进度不清、质量不稳、追责不明」三大痛点，确保向上报送数据的准确性。</div>
+      </div>
+
+    </div>
+
+    <!-- Platform Architecture -->
+    <div class="sec-hd" style="margin-top:20px">
+      <div class="sec-tag">ARCHITECTURE</div>
+      <div class="sec-title">平台能力架构 · 三层结构</div>
+    </div>
+    <div style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:24px 28px;box-shadow:var(--shadow);margin-bottom:32px">
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px">
+        <div style="border-right:1px solid var(--border);padding-right:20px">
+          <div style="font-size:12px;font-weight:600;color:var(--accent);margin-bottom:12px;letter-spacing:.06em">📊 数据层（采集与治理）</div>
+          <div style="font-size:12px;color:var(--text-sub);line-height:2">
+            ▸ 数据填报工作台<br>
+            ▸ 286项填报任务分配<br>
+            ▸ 四类数据质量校验<br>
+            ▸ 院校/专业/学科三篇数据<br>
+            ▸ 时点/学年/自然年三口径
+          </div>
+        </div>
+        <div style="border-right:1px solid var(--border);padding-right:20px">
+          <div style="font-size:12px;font-weight:600;color:var(--accent2);margin-bottom:12px;letter-spacing:.06em">🔍 画像层（分析与呈现）</div>
+          <div style="font-size:12px;color:var(--text-sub);line-height:2">
+            ▸ 学校画像（院校全景）<br>
+            ▸ 专业画像（87个本科专业）<br>
+            ▸ 学科画像（142个学科点）<br>
+            ▸ ECharts可视化图表<br>
+            ▸ 导出「画像卡」PDF
+          </div>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:600;color:var(--warn);margin-bottom:12px;letter-spacing:.06em">🎯 决策层（专题与驾驶舱）</div>
+          <div style="font-size:12px;color:var(--text-sub);line-height:2">
+            ▸ 校领导驾驶舱<br>
+            ▸ 招培就联动专题<br>
+            ▸ 专业/学科建设专题<br>
+            ▸ 资源质量保障专题<br>
+            ▸ 风险预警主动推送
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /tab-overview -->
+
+
+  <!-- ═══════════════════════════════════════════
+       TAB 2: 用户角色地图
+       ═══════════════════════════════════════════ -->
+  <div id="tab-users" class="tab-section">
+
+    <div class="sec-hd">
+      <div class="sec-tag">USER ROLES</div>
+      <div class="sec-title">6 类服务对象 · 角色权限与页面映射</div>
+      <div class="sec-desc">不同角色在平台中的「关注点」和「惯用路径」各不相同，平台通过角色分层实现精准服务。</div>
+    </div>
+
+    <div class="role-grid" style="margin-bottom:36px">
+
+      <div class="role-card" style="--role-color:#1890ff;--role-color-bg:rgba(24,144,255,.1)">
+        <div class="role-avatar"><i class="fas fa-user-tie"></i></div>
+        <div class="role-name">校领导</div>
+        <div class="role-desc">关注全局战略指标和风险异常，时间有限，需要「一屏看懂」。</div>
+        <div style="font-size:11px;color:var(--text-light);margin-bottom:6px">主要使用页面：</div>
+        <div class="role-pages">
+          <span class="role-page-tag">驾驶舱</span>
+          <span class="role-page-tag">学校画像</span>
+          <span class="role-page-tag">门户首页</span>
+        </div>
+        <div style="margin-top:10px;font-size:11px;color:var(--text-sub)">核心诉求：风险预警感知 · 宏观趋势判断 · 对外汇报支撑</div>
+      </div>
+
+      <div class="role-card" style="--role-color:#36cfc9;--role-color-bg:rgba(54,207,201,.1)">
+        <div class="role-avatar"><i class="fas fa-chalkboard-teacher"></i></div>
+        <div class="role-name">教务处 / 专业负责人</div>
+        <div class="role-desc">关注专业运行质量、课程结构合理性和专业认证达标情况。</div>
+        <div style="font-size:11px;color:var(--text-light);margin-bottom:6px">主要使用页面：</div>
+        <div class="role-pages">
+          <span class="role-page-tag">专业画像</span>
+          <span class="role-page-tag">专业建设专题</span>
+          <span class="role-page-tag">招培就联动</span>
+        </div>
+        <div style="margin-top:10px;font-size:11px;color:var(--text-sub)">核心诉求：专业健康度诊断 · 认证材料生成 · 招生培养就业联动</div>
+      </div>
+
+      <div class="role-card" style="--role-color:#722ed1;--role-color-bg:rgba(114,46,209,.1)">
+        <div class="role-avatar"><i class="fas fa-atom"></i></div>
+        <div class="role-name">学科带头人 / 学科办</div>
+        <div class="role-desc">关注学科排名、科研产出、队伍建设和双一流进展。</div>
+        <div style="font-size:11px;color:var(--text-light);margin-bottom:6px">主要使用页面：</div>
+        <div class="role-pages">
+          <span class="role-page-tag">学科画像</span>
+          <span class="role-page-tag">学科建设专题</span>
+          <span class="role-page-tag">资源与质量</span>
+        </div>
+        <div style="margin-top:10px;font-size:11px;color:var(--text-sub)">核心诉求：ESI培育 · 评估准备 · 资源争取依据</div>
+      </div>
+
+      <div class="role-card" style="--role-color:#52c41a;--role-color-bg:rgba(82,196,26,.1)">
+        <div class="role-avatar"><i class="fas fa-briefcase"></i></div>
+        <div class="role-name">就业处 / 招生办</div>
+        <div class="role-desc">关注招生计划完成、就业去向落实率和薄弱专业识别。</div>
+        <div style="font-size:11px;color:var(--text-light);margin-bottom:6px">主要使用页面：</div>
+        <div class="role-pages">
+          <span class="role-page-tag">招培就联动</span>
+          <span class="role-page-tag">专业画像</span>
+          <span class="role-page-tag">驾驶舱</span>
+        </div>
+        <div style="margin-top:10px;font-size:11px;color:var(--text-sub)">核心诉求：就业率提升 · 薄弱专业帮扶 · 生源质量分析</div>
+      </div>
+
+      <div class="role-card" style="--role-color:#eb2f96;--role-color-bg:rgba(235,47,150,.1)">
+        <div class="role-avatar"><i class="fas fa-wallet"></i></div>
+        <div class="role-name">财务处 / 资产处</div>
+        <div class="role-desc">关注经费投入结构、生均拨款和资产设备利用率。</div>
+        <div style="font-size:11px;color:var(--text-light);margin-bottom:6px">主要使用页面：</div>
+        <div class="role-pages">
+          <span class="role-page-tag">资源与质量</span>
+          <span class="role-page-tag">学校画像</span>
+          <span class="role-page-tag">数据填报工作台</span>
+        </div>
+        <div style="margin-top:10px;font-size:11px;color:var(--text-sub)">核心诉求：投入产出分析 · 预算编制依据 · 资产报表生成</div>
+      </div>
+
+      <div class="role-card" style="--role-color:#fa8c16;--role-color-bg:rgba(250,140,22,.1)">
+        <div class="role-avatar"><i class="fas fa-database"></i></div>
+        <div class="role-name">数据管理员 / 填报员</div>
+        <div class="role-desc">负责数据采集、质量核验和向上报送，关注任务进度和错误处理。</div>
+        <div style="font-size:11px;color:var(--text-light);margin-bottom:6px">主要使用页面：</div>
+        <div class="role-pages">
+          <span class="role-page-tag">数据填报工作台</span>
+        </div>
+        <div style="margin-top:10px;font-size:11px;color:var(--text-sub)">核心诉求：填报任务管理 · 质量错误修复 · 报送文件导出</div>
+      </div>
+
+    </div>
+
+    <!-- Role journey summary -->
+    <div style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:20px 24px;box-shadow:var(--shadow)">
+      <div style="font-size:14px;font-weight:700;color:var(--text-main);margin-bottom:14px"><i class="fas fa-route" style="color:var(--accent);margin-right:8px"></i>典型用户路径对比</div>
+      <table class="data-table">
+        <thead>
+          <tr><th>角色</th><th>入口页面</th><th>核心路径</th><th>最终目标</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>校领导</strong></td>
+            <td>驾驶舱 / 门户</td>
+            <td>驾驶舱 KPI → 风险预警 → 点击详情 → 招培就 / 专题</td>
+            <td>发现问题 → 交办职能部门</td>
+          </tr>
+          <tr>
+            <td><strong>教务处长</strong></td>
+            <td>专业画像</td>
+            <td>切换专业下拉 → 查看KPI → Tab切换深度分析 → 导出画像卡</td>
+            <td>准备本科教学质量报告</td>
+          </tr>
+          <tr>
+            <td><strong>学科带头人</strong></td>
+            <td>学科画像</td>
+            <td>切换学科 → 科研产出Tab切换 → 平台体系 → 导出</td>
+            <td>申请双一流建设经费</td>
+          </tr>
+          <tr>
+            <td><strong>就业处长</strong></td>
+            <td>招培就联动</td>
+            <td>薄弱专业表 → 点击「查看画像」→ 专业画像详情 → 上报整改</td>
+            <td>提升全校就业落实率</td>
+          </tr>
+          <tr>
+            <td><strong>数据管理员</strong></td>
+            <td>数据填报工作台</td>
+            <td>看任务KPI → 进度条 → 质量校验错误列表 → 弹窗看明细 → 催办部门</td>
+            <td>按期完成数据报送</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div><!-- /tab-users -->
+
+
+  <!-- ═══════════════════════════════════════════
+       TAB 3: 场景故事线
+       ═══════════════════════════════════════════ -->
+  <div id="tab-story" class="tab-section">
+
+    <div class="sec-hd">
+      <div class="sec-tag">SCENARIO STORIES</div>
+      <div class="sec-title">7 条核心故事线 · 场景驱动分析</div>
+      <div class="sec-desc">以真实决策场景为主线，描述「谁遇到了什么问题，用平台如何解决，最终实现了什么」的完整闭环。</div>
+    </div>
+
+    <div class="story-line">
+
+      <!-- 故事1 -->
+      <div class="story-node">
+        <div class="story-dot" style="--node-color:#1890ff"></div>
+        <div class="story-card" style="--node-color:#1890ff;--node-color-bg:rgba(24,144,255,.06);--node-color-border:rgba(24,144,255,.2)">
+          <div class="story-card-hd">
+            <div class="story-title"><span class="story-num">1</span>「开学前的一次临时汇报」— 领导层快速感知全局</div>
+            <span class="story-phase">驾驶舱场景</span>
+          </div>
+          <div class="story-body">
+            <div class="story-who">
+              <div class="story-who-lbl">使用者</div>
+              <div class="story-who-val">
+                <span class="user-badge"><i class="fas fa-user-tie"></i> 分管教学副校长</span>
+              </div>
+            </div>
+            <div class="trigger-box">
+              <i class="fas fa-bell"></i><strong>触发场景：</strong>上级教育主管部门临时通知，明日下午需汇报本校学科专业年度核心数据，副校长需要在10分钟内形成大局认知。
+            </div>
+            <div class="story-who">
+              <div class="story-who-lbl">操作步骤</div>
+              <div style="flex:1">
+                <ul class="steps-list">
+                  <li><span class="step-idx">1</span>打开门户首页 → 点击「校领导驾驶舱」快捷入口，或直接访问 leader_dashboard.html</li>
+                  <li><span class="step-idx">2</span>顶部年度选择器切换至「2024学年」，确认数据口径</li>
+                  <li><span class="step-idx">3</span>扫读 6 个 KPI 卡：在校生 38,521↑、专任教师 2,860↑、就业率 96.8%↑、预算 48.6亿↑——整体向好</li>
+                  <li><span class="step-idx">4</span>发现「风险预警表」中有 <span style="color:#f5222d">3项高风险</span>：物理学招生下滑、哲学就业率偏低、艺术学院师资缺口</li>
+                  <li><span class="step-idx">5</span>点击预警行中的「查看详情」链接，跳转至招培就联动专题，查看哲学系就业落实率 78.3% 的详细分布</li>
+                  <li><span class="step-idx">6</span>返回驾驶舱，将「五年趋势图」切换为「就业率」，确认哲学系是拉低整体数据的来源</li>
+                  <li><span class="step-idx">7</span>带着「3 项高风险 + 趋势向好」的结论参与汇报，并交办就业处重点跟进</li>
+                </ul>
+              </div>
+            </div>
+            <div class="story-who">
+              <div class="story-who-lbl">交互操作</div>
+              <div class="interact-chips">
+                <span class="ic"><i class="fas fa-list-ol"></i> 年度选择器下拉</span>
+                <span class="ic"><i class="fas fa-mouse-pointer"></i> KPI卡点击跳转</span>
+                <span class="ic"><i class="fas fa-external-link-alt"></i> 预警行「查看详情」链接</span>
+                <span class="ic"><i class="fas fa-toggle-on"></i> 趋势图指标Tab切换</span>
+                <span class="ic"><i class="fas fa-filter"></i> 校区视角过滤</span>
+              </div>
+            </div>
+            <div class="outcome-box">
+              <i class="fas fa-check-circle"></i><strong>达成结果：</strong>10分钟内完成全局感知，识别出 3 项重点问题，并锁定具体专业，汇报可量化、有据可查。
+            </div>
+            <div class="story-who">
+              <div class="story-who-lbl">继续深入</div>
+              <div class="link-to">
+                <a class="link-btn" href="admission_training_employment.html" target="_blank"><i class="fas fa-arrow-right"></i> 招培就联动详情</a>
+                <a class="link-btn" href="school_profile.html" target="_blank"><i class="fas fa-arrow-right"></i> 学校画像导出</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 故事2 -->
+      <div class="story-node">
+        <div class="story-dot" style="--node-color:#52c41a"></div>
+        <div class="story-card" style="--node-color:#52c41a;--node-color-bg:rgba(82,196,26,.05);--node-color-border:rgba(82,196,26,.2)">
+          <div class="story-card-hd">
+            <div class="story-title"><span class="story-num" style="background:#52c41a">2</span>「就业率为何下滑」— 招培就全链路溯因</div>
+            <span class="story-phase" style="background:rgba(82,196,26,.08);color:#389e0d;border-color:rgba(82,196,26,.2)">就业场景</span>
+          </div>
+          <div class="story-body">
+            <div class="story-who">
+              <div class="story-who-lbl">使用者</div>
+              <div class="story-who-val">
+                <span class="user-badge" style="color:#389e0d;border-color:rgba(82,196,26,.25);background:rgba(82,196,26,.08)"><i class="fas fa-briefcase"></i> 就业处处长</span>
+                <span class="user-badge" style="color:#389e0d;border-color:rgba(82,196,26,.25);background:rgba(82,196,26,.08)"><i class="fas fa-university"></i> 学院辅导员</span>
+              </div>
+            </div>
+            <div class="trigger-box"><i class="fas fa-bell"></i><strong>触发场景：</strong>校长在驾驶舱中标记了哲学系就业落实率 78.3% 异常，要求就业处一周内提交问题分析报告和改进方案。</div>
+            <div class="story-who">
+              <div class="story-who-lbl">操作步骤</div>
+              <div style="flex:1">
+                <ul class="steps-list">
+                  <li><span class="step-idx">1</span>进入「招培就联动专题」页面，学院筛选器选择「文学与社会科学学院」</li>
+                  <li><span class="step-idx">2</span>专业筛选器切换至「哲学」，查看本专业的招培就链路节点：报到率 96%→正常修读 88%→按期毕业 82%→就业落实 78%</li>
+                  <li><span class="step-idx">3</span>就业去向环形图显示：仅 12% 进入机关事业单位，升学仅 24%，65% 为未落实或灵活就业</li>
+                  <li><span class="step-idx">4</span>就业行业图显示：哲学专业就业行业高度集中于「教育培训」，而市场需求萎缩</li>
+                  <li><span class="step-idx">5</span>切换至「薄弱专业识别与诊断」表，哲学列为「需重点关注」，主要问题：就业渠道窄、升学压力大</li>
+                  <li><span class="step-idx">6</span>点击「查看画像」→ 跳转专业画像页，切换至哲学，查看课程结构和实践课占比：实践占比仅 12%，低于学校平均 18.5%</li>
+                  <li><span class="step-idx">7</span>综合诊断：培养方案实践不足 + 就业渠道单一 → 制定「增加实习实践学分 + 拓展政府研究院定向招聘渠道」方案</li>
+                </ul>
+              </div>
+            </div>
+            <div class="story-who">
+              <div class="story-who-lbl">交互操作</div>
+              <div class="interact-chips">
+                <span class="ic"><i class="fas fa-filter"></i> 学院/专业双级筛选器</span>
+                <span class="ic"><i class="fas fa-search"></i> 链路节点数值查看</span>
+                <span class="ic"><i class="fas fa-chart-pie"></i> 就业去向环形图悬停</span>
+                <span class="ic"><i class="fas fa-table"></i> 薄弱专业诊断表阅读</span>
+                <span class="ic"><i class="fas fa-external-link-alt"></i> 跨页跳转至专业画像</span>
+              </div>
+            </div>
+            <div class="outcome-box">
+              <i class="fas fa-check-circle"></i><strong>达成结果：</strong>就业处完成从「知道问题」→「找到根因」→「提出方案」的完整分析链条，报告数据有据可查，方案指向明确。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 故事3 -->
+      <div class="story-node">
+        <div class="story-dot" style="--node-color:#36cfc9"></div>
+        <div class="story-card" style="--node-color:#36cfc9;--node-color-bg:rgba(54,207,201,.05);--node-color-border:rgba(54,207,201,.2)">
+          <div class="story-card-hd">
+            <div class="story-title"><span class="story-num" style="background:#36cfc9">3</span>「工程认证自评」— 专业画像支撑材料准备</div>
+            <span class="story-phase" style="background:rgba(54,207,201,.08);color:#006d73;border-color:rgba(54,207,201,.2)">专业认证场景</span>
+          </div>
+          <div class="story-body">
+            <div class="story-who">
+              <div class="story-who-lbl">使用者</div>
+              <div class="story-who-val">
+                <span class="user-badge" style="color:#006d73;border-color:rgba(54,207,201,.3);background:rgba(54,207,201,.08)"><i class="fas fa-chalkboard-teacher"></i> 软件工程系主任</span>
+              </div>
+            </div>
+            <div class="trigger-box"><i class="fas fa-bell"></i><strong>触发场景：</strong>软件工程专业工程认证三年复评在即，系主任需收集近三年师资、课程、学生成效等核心数据填入自评报告。</div>
+            <div class="story-who">
+              <div class="story-who-lbl">操作步骤</div>
+              <div style="flex:1">
+                <ul class="steps-list">
+                  <li><span class="step-idx">1</span>进入「专业画像」页面，学院选「工学院」，专业选「软件工程」，确认荣誉标签显示「国家级一流专业 + 工程教育认证（2022）」</li>
+                  <li><span class="step-idx">2</span>读取 6 项 KPI：招生280人、在校生1120人、就业落实率96.4%、升学率32.6%、双师型教师58.3%、四六级通过率88.6%</li>
+                  <li><span class="step-idx">3</span>查看「培养方案结构」进度条：实践教学占 18.5%，满足认证≥20%要求的差距可见，标注整改点</li>
+                  <li><span class="step-idx">4</span>查看教学资源：专任教师48人、博士占比87.5%、实验室12个、校外实习基地26个</li>
+                  <li><span class="step-idx">5</span>查看「学生发展成效雷达」：竞赛获奖、论文发表、就业质量、国际交流、升学率五维度可视化</li>
+                  <li><span class="step-idx">6</span>查看「近三年学生成效对比」柱状图，确认各维度逐年向好趋势</li>
+                  <li><span class="step-idx">7</span>点击过滤栏「导出画像卡」按钮，导出本专业的标准化画像卡 PDF，直接附入自评报告</li>
+                </ul>
+              </div>
+            </div>
+            <div class="story-who">
+              <div class="story-who-lbl">交互操作</div>
+              <div class="interact-chips">
+                <span class="ic"><i class="fas fa-list-ol"></i> 学院/专业下拉联动切换</span>
+                <span class="ic"><i class="fas fa-chart-bar"></i> 雷达图/柱状图悬停数值</span>
+                <span class="ic"><i class="fas fa-file-export"></i> 导出画像卡按钮</span>
+                <span class="ic"><i class="fas fa-exchange-alt"></i> 历年纵向/横向对比切换</span>
+              </div>
+            </div>
+            <div class="outcome-box">
+              <i class="fas fa-check-circle"></i><strong>达成结果：</strong>系主任在30分钟内完成数据收集，识别「实践课比例偏低」的整改点，导出标准化画像卡作为认证附件，效率提升80%。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 故事4 -->
+      <div class="story-node">
+        <div class="story-dot" style="--node-color:#722ed1"></div>
+        <div class="story-card" style="--node-color:#722ed1;--node-color-bg:rgba(114,46,209,.05);--node-color-border:rgba(114,46,209,.2)">
+          <div class="story-card-hd">
+            <div class="story-title"><span class="story-num" style="background:#722ed1">4</span>「争取双一流续建经费」— 学科画像+建设专题组合</div>
+            <span class="story-phase" style="background:rgba(114,46,209,.08);color:#531dab;border-color:rgba(114,46,209,.2)">学科建设场景</span>
+          </div>
+          <div class="story-body">
+            <div class="story-who">
+              <div class="story-who-lbl">使用者</div>
+              <div class="story-who-val">
+                <span class="user-badge" style="color:#531dab;border-color:rgba(114,46,209,.3);background:rgba(114,46,209,.08)"><i class="fas fa-atom"></i> 材料学科带头人</span>
+                <span class="user-badge" style="color:#531dab;border-color:rgba(114,46,209,.3);background:rgba(114,46,209,.08)"><i class="fas fa-graduation-cap"></i> 学科办主任</span>
+              </div>
+            </div>
+            <div class="trigger-box"><i class="fas fa-bell"></i><strong>触发场景：</strong>双一流第二周期建设即将迎来中期评估，材料科学与工程学科需要汇报建设成效并争取续建资金，需要一份「有说服力的数据报告」。</div>
+            <div class="story-who">
+              <div class="story-who-lbl">操作步骤</div>
+              <div style="flex:1">
+                <ul class="steps-list">
+                  <li><span class="step-idx">1</span>进入「学科画像」页面，学科选「材料科学与工程（国家一流）」，确认荣誉标签：国家双一流 + ESI全球前1%</li>
+                  <li><span class="step-idx">2</span>读取 6 项 KPI：博士生导师68人、硕士生导师142人、在读研究生1486人、国家级项目52项、科研经费4.86亿、高水平论文312篇</li>
+                  <li><span class="step-idx">3</span>查看「学科队伍画像」：两院院士3人、长江/杰青12人、优青/青长24人，高层次人才共186人，梯队健全</li>
+                  <li><span class="step-idx">4</span>科研产出时间轴切换「论文」→「项目」→「奖励」，展示近五年各维度持续增长</li>
+                  <li><span class="step-idx">5</span>查看「支撑平台体系」：国家重点实验室1个、国家工程研究中心1个、省部级平台2个</li>
+                  <li><span class="step-idx">6</span>切换到「学科建设专题」，查看双一流建设进度：任务完成率86%，标志性成果统计清晰</li>
+                  <li><span class="step-idx">7</span>查看学科评估历史对比，确认从B+→A-的上升轨迹，作为续建依据</li>
+                  <li><span class="step-idx">8</span>导出「学科画像卡」，作为中期评估汇报材料的数据附件</li>
+                </ul>
+              </div>
+            </div>
+            <div class="story-who">
+              <div class="story-who-lbl">交互操作</div>
+              <div class="interact-chips">
+                <span class="ic"><i class="fas fa-list-ol"></i> 学科下拉切换</span>
+                <span class="ic"><i class="fas fa-toggle-on"></i> 科研产出三维Tab切换</span>
+                <span class="ic"><i class="fas fa-chart-line"></i> 五年趋势图查看</span>
+                <span class="ic"><i class="fas fa-building"></i> 平台体系卡片浏览</span>
+                <span class="ic"><i class="fas fa-file-export"></i> 导出画像卡</span>
+              </div>
+            </div>
+            <div class="outcome-box">
+              <i class="fas fa-check-circle"></i><strong>达成结果：</strong>用数据「讲述」了材料学科五年的成长故事，评估委员会看到了清晰的人才梯队和持续增长的科研产出，续建申请获批。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 故事5 -->
+      <div class="story-node">
+        <div class="story-dot" style="--node-color:#fa8c16"></div>
+        <div class="story-card" style="--node-color:#fa8c16;--node-color-bg:rgba(250,140,22,.05);--node-color-border:rgba(250,140,22,.2)">
+          <div class="story-card-hd">
+            <div class="story-title"><span class="story-num" style="background:#fa8c16">5</span>「年度预算如何分配」— 资源质量数据支撑决策</div>
+            <span class="story-phase" style="background:rgba(250,140,22,.08);color:#ad4e00;border-color:rgba(250,140,22,.2)">资源决策场景</span>
+          </div>
+          <div class="story-body">
+            <div class="story-who">
+              <div class="story-who-lbl">使用者</div>
+              <div class="story-who-val">
+                <span class="user-badge" style="color:#ad4e00;border-color:rgba(250,140,22,.3);background:rgba(250,140,22,.08)"><i class="fas fa-wallet"></i> 财务处长</span>
+                <span class="user-badge" style="color:#ad4e00;border-color:rgba(250,140,22,.3);background:rgba(250,140,22,.08)"><i class="fas fa-user-tie"></i> 分管财务副校长</span>
+              </div>
+            </div>
+            <div class="trigger-box"><i class="fas fa-bell"></i><strong>触发场景：</strong>新一年度预算编制启动，财务处需要向校长汇报过去一年的「钱花在哪、花得是否值」，并提出下一年度资源投入建议。</div>
+            <div class="story-who">
+              <div class="story-who-lbl">操作步骤</div>
+              <div style="flex:1">
+                <ul class="steps-list">
+                  <li><span class="step-idx">1</span>进入「资源配置与质量保障」页面，筛选年度口径「自然年（2024）」</li>
+                  <li><span class="step-idx">2</span>查看经费投入结构分析：教学运行支出6.8亿、科研经费12.4亿、思政专项0.42亿的占比饼图</li>
+                  <li><span class="step-idx">3</span>对比生均拨款1.28万/生，横向与同类院校比较，识别「生均设备投入偏低」问题</li>
+                  <li><span class="step-idx">4</span>查看学校画像中「固定资产五年趋势」：从32.4亿增至45.6亿，增速放缓信号出现</li>
+                  <li><span class="step-idx">5</span>驾驶舱中资源配置概览显示：教学科研仪器设备值22.8亿，利用率标注不足</li>
+                  <li><span class="step-idx">6</span>结合质量满意度调查结果：学生对「实验设备」满意度最低（74分），与设备投入偏低吻合</li>
+                  <li><span class="step-idx">7</span>形成结论：下年度建议增加实验设备采购预算，重点支持理工科学院更新仪器</li>
+                </ul>
+              </div>
+            </div>
+            <div class="story-who">
+              <div class="story-who-lbl">交互操作</div>
+              <div class="interact-chips">
+                <span class="ic"><i class="fas fa-calendar"></i> 时间口径切换（学年/自然年）</span>
+                <span class="ic"><i class="fas fa-chart-pie"></i> 经费结构饼图交互</span>
+                <span class="ic"><i class="fas fa-chart-line"></i> 资产趋势折线查看</span>
+                <span class="ic"><i class="fas fa-star-half-alt"></i> 满意度指标对比</span>
+              </div>
+            </div>
+            <div class="outcome-box">
+              <i class="fas fa-check-circle"></i><strong>达成结果：</strong>财务处提出了「数据驱动的预算方案」，实验设备投入不足的问题有数据依据，获校长批准定向追加200万设备采购经费。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 故事6 -->
+      <div class="story-node">
+        <div class="story-dot" style="--node-color:#f5222d"></div>
+        <div class="story-card" style="--node-color:#f5222d;--node-color-bg:rgba(245,34,45,.04);--node-color-border:rgba(245,34,45,.18)">
+          <div class="story-card-hd">
+            <div class="story-title"><span class="story-num" style="background:#f5222d">6</span>「数据报送截止在即」— 数据治理工作台协同攻坚</div>
+            <span class="story-phase" style="background:rgba(245,34,45,.07);color:#a8071a;border-color:rgba(245,34,45,.2)">数据治理场景</span>
+          </div>
+          <div class="story-body">
+            <div class="story-who">
+              <div class="story-who-lbl">使用者</div>
+              <div class="story-who-val">
+                <span class="user-badge" style="color:#a8071a;border-color:rgba(245,34,45,.25);background:rgba(245,34,45,.06)"><i class="fas fa-database"></i> 数据管理员</span>
+                <span class="user-badge" style="color:#a8071a;border-color:rgba(245,34,45,.25);background:rgba(245,34,45,.06)"><i class="fas fa-building"></i> 各职能部门填报员</span>
+              </div>
+            </div>
+            <div class="trigger-box"><i class="fas fa-bell"></i><strong>触发场景：</strong>教育部要求2025年1月20日前完成2024年度数据报送。距截止日期还有5天，学科办和资产处进度分别仅65%、58%，系统检测到73个质量错误待处理。</div>
+            <div class="story-who">
+              <div class="story-who-lbl">操作步骤</div>
+              <div style="flex:1">
+                <ul class="steps-list">
+                  <li><span class="step-idx">1</span>进入「数据填报工作台」，过滤状态切换为「逾期」，快速定位 12 项逾期任务，均在学科办名下</li>
+                  <li><span class="step-idx">2</span>查看「按部门采集进度」：资产处仅58%（橙色预警），学科办65%（橙色），立即发出催办</li>
+                  <li><span class="step-idx">3</span>进入「数据质量校验中心」，点击「必填项空值 28 项」行 → 弹窗弹出错误明细，显示具体表名和字段</li>
+                  <li><span class="step-idx">4</span>分派错误给对应部门负责人：28个空值中20个属科研处，8个属国际处</li>
+                  <li><span class="step-idx">5</span>查看「逻辑校验失败 22 项」弹窗：发现「在校生男女数之和≠在校生总数」的数学错误，通知教务处核查</li>
+                  <li><span class="step-idx">6</span>48小时后进度改善，教务处、财务处完成率达到92%+；重新运行校验，错误从73条降至8条</li>
+                  <li><span class="step-idx">7</span>「院校篇」和「专业篇」数据汇总表已生成，点击「下载」导出Excel；学科篇因仍有缺项显示「待生成」状态</li>
+                  <li><span class="step-idx">8</span>点击「查看缺项」按钮，锁定剩余 8 个缺项字段，专项催办学科办，最终完成全部数据报送</li>
+                </ul>
+              </div>
+            </div>
+            <div class="story-who">
+              <div class="story-who-lbl">交互操作</div>
+              <div class="interact-chips">
+                <span class="ic"><i class="fas fa-filter"></i> 批次/部门/状态三级过滤</span>
+                <span class="ic"><i class="fas fa-window-restore"></i> 错误明细弹窗 Modal</span>
+                <span class="ic"><i class="fas fa-tasks"></i> 任务清单状态查看</span>
+                <span class="ic"><i class="fas fa-chart-bar"></i> 部门进度条实时对比</span>
+                <span class="ic"><i class="fas fa-download"></i> 报送文件预览/下载</span>
+                <span class="ic"><i class="fas fa-exclamation-triangle"></i> 「查看缺项」按钮</span>
+              </div>
+            </div>
+            <div class="outcome-box">
+              <i class="fas fa-check-circle"></i><strong>达成结果：</strong>数据管理员通过平台实现多部门进度可视、错误精准定位、催办有据可查，5天内将数据完成率从73%提升至99%，按期完成报送。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 故事7 -->
+      <div class="story-node">
+        <div class="story-dot" style="--node-color:#00c5a3"></div>
+        <div class="story-card" style="--node-color:#00c5a3;--node-color-bg:rgba(0,197,163,.05);--node-color-border:rgba(0,197,163,.2)">
+          <div class="story-card-hd">
+            <div class="story-title"><span class="story-num" style="background:#00c5a3">7</span>「准备年度本科教学质量报告」— 全平台协同输出</div>
+            <span class="story-phase" style="background:rgba(0,197,163,.08);color:#006d52;border-color:rgba(0,197,163,.2)">综合汇报场景</span>
+          </div>
+          <div class="story-body">
+            <div class="story-who">
+              <div class="story-who-lbl">使用者</div>
+              <div class="story-who-val">
+                <span class="user-badge" style="color:#006d52;border-color:rgba(0,197,163,.3);background:rgba(0,197,163,.08)"><i class="fas fa-clipboard-list"></i> 教务处信息统计员</span>
+              </div>
+            </div>
+            <div class="trigger-box"><i class="fas fa-bell"></i><strong>触发场景：</strong>每年9月发布的「本科教学质量报告」需覆盖院校规模、师资结构、课程建设、学生发展、就业情况五大板块，统计员需要从各系统采集数据，往年耗时2周。</div>
+            <div class="story-who">
+              <div class="story-who-lbl">操作步骤</div>
+              <div style="flex:1">
+                <ul class="steps-list">
+                  <li><span class="step-idx">1</span>学校画像 → 导出「学校画像卡」，获取院校规模、师生结构、基础条件板块数据</li>
+                  <li><span class="step-idx">2</span>专业画像 → 逐一切换重点专业，导出多份「专业画像卡」，获取各专业课程结构和成效数据</li>
+                  <li><span class="step-idx">3</span>招培就联动专题 → 截图「毕业去向结构」环形图 + 「近五年趋势」折线图，直接嵌入报告</li>
+                  <li><span class="step-idx">4</span>专业建设专题 → 获取一流专业建设进度数据（国家级一流专业数量、新增认证专业数）</li>
+                  <li><span class="step-idx">5</span>学科建设专题 → 获取学科授权点布局数据和双一流进展</li>
+                  <li><span class="step-idx">6</span>资源质量保障 → 获取生均教学资源数据和满意度调查结论</li>
+                  <li><span class="step-idx">7</span>所有截图、图表、数值均可追溯数据来源表（页面底部数据来源注释），报告引用规范</li>
+                </ul>
+              </div>
+            </div>
+            <div class="story-who">
+              <div class="story-who-lbl">涉及页面</div>
+              <div class="link-to">
+                <a class="link-btn" href="school_profile.html" target="_blank"><i class="fas fa-school"></i> 学校画像</a>
+                <a class="link-btn" href="major_profile.html" target="_blank"><i class="fas fa-book-open"></i> 专业画像</a>
+                <a class="link-btn" href="admission_training_employment.html" target="_blank"><i class="fas fa-project-diagram"></i> 招培就</a>
+                <a class="link-btn" href="major_construction.html" target="_blank"><i class="fas fa-award"></i> 专业建设</a>
+                <a class="link-btn" href="resource_quality.html" target="_blank"><i class="fas fa-chart-pie"></i> 资源质量</a>
+              </div>
+            </div>
+            <div class="outcome-box">
+              <i class="fas fa-check-circle"></i><strong>达成结果：</strong>统计员将报告编写时间从 2 周压缩至 3 天，数据来源清晰可追溯，报告质量大幅提升，获教育主管部门好评。
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /story-line -->
+
+  </div><!-- /tab-story -->
+
+
+  <!-- ═══════════════════════════════════════════
+       TAB 4: 交互操作清单
+       ═══════════════════════════════════════════ -->
+  <div id="tab-interact" class="tab-section">
+
+    <div class="sec-hd">
+      <div class="sec-tag">INTERACTION CATALOG</div>
+      <div class="sec-title">全平台交互操作清单</div>
+      <div class="sec-desc">按交互类型分类梳理，涵盖所有 10 个页面支持的操作方式。</div>
+    </div>
+
+    <div class="int-grid" style="margin-bottom:32px">
+
+      <div class="int-card">
+        <div class="int-card-title"><i class="fas fa-calendar-alt"></i> 时间维度控制</div>
+        <ul class="int-list">
+          <li><i class="fas fa-check-circle"></i><strong>年度选择器</strong> — 顶栏下拉切换 2022/2023/2024 学年，全页数据联动更新</li>
+          <li><i class="fas fa-check-circle"></i><strong>学年/自然年口径切换</strong> — 过滤栏按钮组，招生用学年、经费用自然年</li>
+          <li><i class="fas fa-check-circle"></i><strong>届次切换</strong> — 招培就专题顶栏按届次（2022届/2023届/2024届）切换</li>
+        </ul>
+      </div>
+
+      <div class="int-card">
+        <div class="int-card-title"><i class="fas fa-filter"></i> 筛选与过滤</div>
+        <ul class="int-list">
+          <li><i class="fas fa-check-circle"></i><strong>校区视角过滤</strong> — 全校/主校区/东校区/南校区，KPI按校区分层</li>
+          <li><i class="fas fa-check-circle"></i><strong>学院下拉</strong> — 专业画像、招培就联动页按学院缩小范围</li>
+          <li><i class="fas fa-check-circle"></i><strong>专业下拉</strong> — 专业画像按专业切换，KPI和图表全量联动</li>
+          <li><i class="fas fa-check-circle"></i><strong>学科下拉</strong> — 学科画像切换学科，所有图表数据自动切换</li>
+          <li><i class="fas fa-check-circle"></i><strong>任务状态筛选</strong> — 数据治理工作台：全部/进行中/逾期/已完成</li>
+          <li><i class="fas fa-check-circle"></i><strong>部门筛选器</strong> — 数据治理工作台按责任部门过滤任务</li>
+          <li><i class="fas fa-check-circle"></i><strong>学位层次筛选</strong> — 学科画像：全部/博士/硕士层次切换</li>
+        </ul>
+      </div>
+
+      <div class="int-card">
+        <div class="int-card-title"><i class="fas fa-toggle-on"></i> Tab 内容切换</div>
+        <ul class="int-list">
+          <li><i class="fas fa-check-circle"></i><strong>五年趋势指标切换</strong> — 驾驶舱「在校生/专任教师/科研经费/就业率」四个指标Tab</li>
+          <li><i class="fas fa-check-circle"></i><strong>科研产出维度切换</strong> — 学科画像「论文/项目/奖励」三维切换，图表数据实时更新</li>
+          <li><i class="fas fa-check-circle"></i><strong>本科/硕士/博士口径切换</strong> — 招培就联动专题学历层次Tab</li>
+          <li><i class="fas fa-check-circle"></i><strong>资源趋势指标切换</strong> — 学校画像「固定资产/预算收入/教学用房」三指标</li>
+          <li><i class="fas fa-check-circle"></i><strong>校区Tab展开</strong> — 学校画像基础设施按校区查看详细数据</li>
+        </ul>
+      </div>
+
+      <div class="int-card">
+        <div class="int-card-title"><i class="fas fa-mouse-pointer"></i> 点击跳转 / 钻取</div>
+        <ul class="int-list">
+          <li><i class="fas fa-check-circle"></i><strong>KPI卡点击跳转</strong> — 驾驶舱6个KPI卡点击均可跳转至对应详情页</li>
+          <li><i class="fas fa-check-circle"></i><strong>风险预警「查看详情」</strong> — 跳转至对应专题分析页，并滚动定位到问题区域</li>
+          <li><i class="fas fa-check-circle"></i><strong>薄弱专业「查看画像」</strong> — 招培就联动 → 专业画像的跨页钻取</li>
+          <li><i class="fas fa-check-circle"></i><strong>「查看专题」链接</strong> — 各总览卡片右上角快速跳转至对应专题页</li>
+          <li><i class="fas fa-check-circle"></i><strong>侧边导航栏点击</strong> — 全平台统一左侧导航，当前页高亮，支持全局跳转</li>
+          <li><i class="fas fa-check-circle"></i><strong>学科标签胶囊点击</strong> — 学科标签展开详细信息弹窗</li>
+        </ul>
+      </div>
+
+      <div class="int-card">
+        <div class="int-card-title"><i class="fas fa-window-restore"></i> 弹窗 Modal</div>
+        <ul class="int-list">
+          <li><i class="fas fa-check-circle"></i><strong>KPI详情弹窗</strong> — 学校画像点击KPI卡，弹出含分层数据的详情表格</li>
+          <li><i class="fas fa-check-circle"></i><strong>学科标签详情弹窗</strong> — 显示国家/省级学科点名称、授权情况、ESI状态</li>
+          <li><i class="fas fa-check-circle"></i><strong>数据质量错误明细弹窗</strong> — 数据治理工作台，点击错误类型行，弹出字段级错误明细</li>
+          <li><i class="fas fa-check-circle"></i><strong>弹窗关闭</strong> — 点击 × 按钮或点击遮罩层均可关闭</li>
+        </ul>
+      </div>
+
+      <div class="int-card">
+        <div class="int-card-title"><i class="fas fa-file-export"></i> 导出与报表</div>
+        <ul class="int-list">
+          <li><i class="fas fa-check-circle"></i><strong>导出学校画像卡</strong> — school_profile.html 右上角「导出画像卡」按钮</li>
+          <li><i class="fas fa-check-circle"></i><strong>导出专业画像卡</strong> — major_profile.html 右上角导出按钮</li>
+          <li><i class="fas fa-check-circle"></i><strong>导出学科画像卡</strong> — discipline_profile.html 右上角导出按钮</li>
+          <li><i class="fas fa-check-circle"></i><strong>报送文件下载</strong> — 数据治理工作台「院校篇/专业篇/学科篇」Excel下载按钮</li>
+          <li><i class="fas fa-check-circle"></i><strong>报送文件预览</strong> — 下载前点击「预览」按钮确认内容</li>
+        </ul>
+      </div>
+
+      <div class="int-card">
+        <div class="int-card-title"><i class="fas fa-chart-bar"></i> 图表交互</div>
+        <ul class="int-list">
+          <li><i class="fas fa-check-circle"></i><strong>ECharts Tooltip 悬停</strong> — 所有图表悬停显示详细数值</li>
+          <li><i class="fas fa-check-circle"></i><strong>折线图数据点高亮</strong> — 鼠标悬停时标记点放大，显示精确数值</li>
+          <li><i class="fas fa-check-circle"></i><strong>环形图扇形点击高亮</strong> — 饼图/环形图点击扇形触发阴影强调效果</li>
+          <li><i class="fas fa-check-circle"></i><strong>图表窗口自适应</strong> — 浏览器窗口大小改变时图表自动 resize</li>
+          <li><i class="fas fa-check-circle"></i><strong>图例切换显示/隐藏</strong> — 部分图表支持点击图例控制系列显隐</li>
+        </ul>
+      </div>
+
+      <div class="int-card">
+        <div class="int-card-title"><i class="fas fa-sliders-h"></i> 对比分析控制</div>
+        <ul class="int-list">
+          <li><i class="fas fa-check-circle"></i><strong>历年纵向 vs 横向对比切换</strong> — 学校画像过滤栏下拉，切换本校历年纵向对比/同类院校横向对比</li>
+          <li><i class="fas fa-check-circle"></i><strong>多指标趋势同步对比</strong> — 部分图表双轴（左人数/右分数）同时呈现</li>
+          <li><i class="fas fa-check-circle"></i><strong>专业成效近三年对比</strong> — 专业画像柱状图展示三年同一维度对比</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- 全局通用交互 -->
+    <div style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:20px 24px;box-shadow:var(--shadow)">
+      <div style="font-size:14px;font-weight:700;color:var(--text-main);margin-bottom:14px"><i class="fas fa-globe" style="color:var(--accent);margin-right:8px"></i>全局通用交互（所有页面一致）</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div>
+          <div style="font-size:12px;font-weight:600;color:var(--text-sub);margin-bottom:8px">顶部导航栏</div>
+          <ul style="list-style:none;font-size:12px;color:var(--text-sub);display:flex;flex-direction:column;gap:6px">
+            <li>▸ 平台 Logo 点击返回门户首页</li>
+            <li>▸ 年度选择器切换数据年度（全页联动）</li>
+            <li>▸ 演示版徽章显示系统状态</li>
+            <li>▸ 用户头像显示当前登录角色</li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:600;color:var(--text-sub);margin-bottom:8px">左侧导航栏</div>
+          <ul style="list-style:none;font-size:12px;color:var(--text-sub);display:flex;flex-direction:column;gap:6px">
+            <li>▸ 四个导航分区：总览/对象画像/专题应用/数据治理</li>
+            <li>▸ 当前页高亮蓝色左边框 + 「当前」徽章</li>
+            <li>▸ 悬停效果半透明高亮</li>
+            <li>▸ 支持页面间直接跳转</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /tab-interact -->
+
+
+  <!-- ═══════════════════════════════════════════
+       TAB 5: 数据来源映射
+       ═══════════════════════════════════════════ -->
+  <div id="tab-data" class="tab-section">
+
+    <div class="sec-hd">
+      <div class="sec-tag">DATA MAPPING</div>
+      <div class="sec-title">数据来源 · 指南表格映射关系</div>
+      <div class="sec-desc">所有展示数据均来源于《普通高等学校学科专业数据资源建设指南》，三篇数据结构全部覆盖。</div>
+    </div>
+
+    <table class="data-table" style="margin-bottom:32px">
+      <thead>
+        <tr>
+          <th>模块</th>
+          <th>数据篇</th>
+          <th>主要引用表格</th>
+          <th>统计口径</th>
+          <th>核心指标举例</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>校领导驾驶舱</strong></td>
+          <td>院校篇（综合）</td>
+          <td>表1-1、表3-x、表4-1、表5-9</td>
+          <td>时点 + 学年 + 自然年混合</td>
+          <td>在校生总数、专任教师、毕业去向率、预算收入</td>
+        </tr>
+        <tr>
+          <td><strong>学校画像总览</strong></td>
+          <td>院校篇</td>
+          <td>表1-1 至表6-4（全覆盖）</td>
+          <td>时点（12-31）为主</td>
+          <td>院校基本信息、师生结构、校舍面积、经费收支</td>
+        </tr>
+        <tr>
+          <td><strong>专业画像</strong></td>
+          <td>专业篇</td>
+          <td>表7-1 至表12-x</td>
+          <td>学年口径为主</td>
+          <td>培养方案、生师比、实习基地、毕业去向、成效雷达</td>
+        </tr>
+        <tr>
+          <td><strong>学科画像</strong></td>
+          <td>学科篇</td>
+          <td>表13-x 至表17-x</td>
+          <td>时点 + 自然年</td>
+          <td>导师队伍、在读研究生、科研产出、支撑平台</td>
+        </tr>
+        <tr>
+          <td><strong>招培就联动</strong></td>
+          <td>院校篇 + 专业篇</td>
+          <td>表5-4、表5-5、表5-9、表7-1、表12-x</td>
+          <td>学年口径</td>
+          <td>招生计划完成率、录取分、转专业、毕业去向结构</td>
+        </tr>
+        <tr>
+          <td><strong>专业建设专题</strong></td>
+          <td>专业篇 + 院校篇</td>
+          <td>表7-x、表10-x、表11-x</td>
+          <td>学年 + 时点</td>
+          <td>一流专业建设进度、认证评估情况、新增撤销动态</td>
+        </tr>
+        <tr>
+          <td><strong>学科建设专题</strong></td>
+          <td>学科篇 + 院校篇</td>
+          <td>表13-x、表14-x、表15-x、表17-x</td>
+          <td>时点 + 自然年</td>
+          <td>双一流进展、授权点布局、评估历史、高层次成果</td>
+        </tr>
+        <tr>
+          <td><strong>资源与质量</strong></td>
+          <td>院校篇</td>
+          <td>表2-x（基础设施）、表4-x（经费）</td>
+          <td>自然年为主</td>
+          <td>固定资产、生均拨款、教学经费投入结构、满意度</td>
+        </tr>
+        <tr>
+          <td><strong>数据填报工作台</strong></td>
+          <td>全三篇（院校+专业+学科）</td>
+          <td>表1-1 至表17-x（全部286项任务）</td>
+          <td>时点/学年/自然年三类</td>
+          <td>填报任务进度、质量错误统计、报送汇总文件</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px">
+      <div style="background:#fff;border:1px solid var(--border);border-radius:10px;padding:16px 18px;box-shadow:var(--shadow);border-left:4px solid var(--accent)">
+        <div style="font-size:13px;font-weight:700;color:var(--text-main);margin-bottom:10px"><i class="fas fa-clock" style="color:var(--accent);margin-right:6px"></i>时点口径（12-31）</div>
+        <div style="font-size:12px;color:var(--text-sub);line-height:1.9">
+          ▸ 院校基本信息<br>▸ 在校生总数<br>▸ 专任教师总数<br>▸ 固定资产总值<br>▸ 校舍建筑面积<br>▸ 博士后流动站数
+        </div>
+      </div>
+      <div style="background:#fff;border:1px solid var(--border);border-radius:10px;padding:16px 18px;box-shadow:var(--shadow);border-left:4px solid var(--accent2)">
+        <div style="font-size:13px;font-weight:700;color:var(--text-main);margin-bottom:10px"><i class="fas fa-graduation-cap" style="color:var(--accent2);margin-right:6px"></i>学年口径（09-01 至次年 08-31）</div>
+        <div style="font-size:12px;color:var(--text-sub);line-height:1.9">
+          ▸ 招生计划与完成情况<br>▸ 毕业生去向落实率<br>▸ 培养方案执行情况<br>▸ 学生竞赛成果<br>▸ 转专业人数<br>▸ 教学工作量
+        </div>
+      </div>
+      <div style="background:#fff;border:1px solid var(--border);border-radius:10px;padding:16px 18px;box-shadow:var(--shadow);border-left:4px solid var(--warn)">
+        <div style="font-size:13px;font-weight:700;color:var(--text-main);margin-bottom:10px"><i class="fas fa-calendar" style="color:var(--warn);margin-right:6px"></i>自然年口径（01-01 至 12-31）</div>
+        <div style="font-size:12px;color:var(--text-sub);line-height:1.9">
+          ▸ 科研项目与经费<br>▸ 年度预算收支<br>▸ 高水平论文发表<br>▸ 科研奖励<br>▸ 社会捐赠收入<br>▸ 国际合作项目
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /tab-data -->
+
+</div><!-- /page-body -->
+
+<div class="page-footer">
+  学科专业画像平台 · 交互说明文档 v1.0 &nbsp;|&nbsp;
+  数据来源：《普通高等学校学科专业数据资源建设指南》&nbsp;|&nbsp;
+  <a href="index.html" style="color:rgba(255,255,255,.6)">平台门户</a> &nbsp;
+  <a href="leader_dashboard.html" style="color:rgba(255,255,255,.6)">驾驶舱</a> &nbsp;
+  <a href="template_index.html" style="color:rgba(255,255,255,.6)">设计模板</a>
+</div>
+
+<script>
+function switchTab(id, el) {
+  document.querySelectorAll('.tab-section').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.page-nav-item').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  el.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
